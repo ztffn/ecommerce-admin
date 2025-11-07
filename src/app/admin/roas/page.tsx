@@ -1,3 +1,4 @@
+"use client";
 
 import { RoasTrendChart } from "@/components/admin/RoasTrendChart";
 import { CampaignLeaderboard } from "@/components/admin/CampaignLeaderboard";

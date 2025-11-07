@@ -1,3 +1,4 @@
+"use client";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -34,7 +35,7 @@ export default function AdminProducts() {
       discount: 10,
     },
   });
-  
+
   function onSubmit(values: z.infer<typeof globalSettingsSchema>) {
     console.log("Global settings updated:", values);
     // Here you would typically update the settings in your backend

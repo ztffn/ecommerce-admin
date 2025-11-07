@@ -25,12 +25,14 @@ export function ExperimentProvider({ children, experiments, userId }: Experiment
 
   // Load existing assignments from localStorage
   useEffect(() => {
-    const stored = localStorage.getItem('experiment-assignments');
-    if (stored) {
-      try {
-        setAssignments(JSON.parse(stored));
-      } catch (error) {
-        console.warn('Failed to parse stored experiment assignments:', error);
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('experiment-assignments');
+      if (stored) {
+        try {
+          setAssignments(JSON.parse(stored));
+        } catch (error) {
+          console.warn('Failed to parse stored experiment assignments:', error);
+        }
       }
     }
     setIsLoading(false);
@@ -38,7 +40,7 @@ export function ExperimentProvider({ children, experiments, userId }: Experiment
 
   // Save assignments to localStorage whenever they change
   useEffect(() => {
-    if (!isLoading) {
+    if (typeof window !== 'undefined' && !isLoading) {
       localStorage.setItem('experiment-assignments', JSON.stringify(assignments));
     }
   }, [assignments, isLoading]);
@@ -103,10 +105,12 @@ export function ExperimentProvider({ children, experiments, userId }: Experiment
     };
 
     // Store results in localStorage for now (in production, send to analytics)
-    const storedResults = localStorage.getItem('experiment-results') || '[]';
-    const results = JSON.parse(storedResults);
-    results.push(result);
-    localStorage.setItem('experiment-results', JSON.stringify(results));
+    if (typeof window !== 'undefined') {
+      const storedResults = localStorage.getItem('experiment-results') || '[]';
+      const results = JSON.parse(storedResults);
+      results.push(result);
+      localStorage.setItem('experiment-results', JSON.stringify(results));
+    }
 
     console.log('Experiment conversion tracked:', result);
   };

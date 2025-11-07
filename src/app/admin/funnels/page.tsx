@@ -1,3 +1,4 @@
+"use client";
 
 import { PurchaseFunnelChart } from "@/components/admin/PurchaseFunnelChart";
 

@@ -1,9 +1,10 @@
+"use client";
 
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useExperiment } from "@/hooks/useExperiment";
 
-const Index = () => {
+export default function HomePage() {
   const ctaExperiment = useExperiment('landing-cta-button', 'cta_click');
 
   const handleCTAClick = () => {
@@ -24,7 +25,7 @@ const Index = () => {
           ad spend, product performance, and profit margins.
         </p>
         <Button asChild size="lg" className={buttonClass} onClick={handleCTAClick}>
-          <Link to="/admin">{buttonText}</Link>
+          <Link href="/admin">{ buttonText}</Link>
         </Button>
         {ctaExperiment.variant && (
           <p className="text-xs text-muted-foreground mt-4">
@@ -34,6 +35,4 @@ const Index = () => {
       </div>
     </div>
   );
-};
-
-export default Index;
+}

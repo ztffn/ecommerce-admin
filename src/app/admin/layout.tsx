@@ -1,5 +1,7 @@
+"use client";
 
-import { Outlet, Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Home,
   Package,
@@ -28,8 +30,12 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-export default function AdminLayout() {
-  const location = useLocation();
+export default function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
 
   const navLinks = [
     { to: "/admin/overview", icon: Home, text: "Overview" },
@@ -42,7 +48,7 @@ export default function AdminLayout() {
     { to: "/admin/analytics", icon: LineChart, text: "Analytics" },
   ];
 
-  const isActive = (path: string) => location.pathname.startsWith(path);
+  const isActive = (path: string) => pathname?.startsWith(path);
 
   return (
     <div className="grid min-h-screen w-full grid-cols-[80px_1fr]">
@@ -50,7 +56,7 @@ export default function AdminLayout() {
         <div className="flex h-full max-h-screen flex-col gap-2">
           <div className="flex h-14 items-center justify-center border-b lg:h-[60px]">
             <Link
-              to="/admin"
+              href="/admin"
               className="flex items-center justify-center gap-2 font-semibold"
             >
               <Package className="h-6 w-6" />
@@ -63,7 +69,7 @@ export default function AdminLayout() {
                 <Tooltip key={link.text}>
                   <TooltipTrigger asChild>
                     <Link
-                      to={link.to}
+                      href={link.to}
                       className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:text-primary ${
                         isActive(link.to)
                           ? "bg-accent text-accent-foreground"
@@ -108,7 +114,7 @@ export default function AdminLayout() {
           </Button>
         </header>
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
-          <Outlet />
+          {children}
         </main>
       </div>
     </div>

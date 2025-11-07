@@ -1,3 +1,4 @@
+"use client";
 
 import { ExperimentManager } from "@/components/admin/ExperimentManager";
 

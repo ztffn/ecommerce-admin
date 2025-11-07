@@ -19,6 +19,7 @@ export function ExperimentManager() {
   };
 
   const getResults = (experimentId: string) => {
+    if (typeof window === 'undefined') return [];
     const storedResults = localStorage.getItem('experiment-results') || '[]';
     const results = JSON.parse(storedResults);
     return results.filter((r: any) => r.experimentId === experimentId);

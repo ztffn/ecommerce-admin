@@ -1,3 +1,4 @@
+"use client";
 
 import { TrafficAnalytics } from "@/components/admin/TrafficAnalytics";
 import { ConversionAnalytics } from "@/components/admin/ConversionAnalytics";
@@ -13,7 +14,7 @@ export default function AdminAnalytics() {
           Deep-dive analysis and comprehensive reporting
         </p>
       </div>
-      
+
       <div className="grid gap-6">
         <TrafficAnalytics />
         <div className="grid gap-6 lg:grid-cols-2">
